@@ -76,13 +76,13 @@ public class TasklyController {
         return course == null ? null : course.getTasks();
     }
 
-    public String getSortedShortestTaskList(String courseName){
-        return courseMap.get(courseName).getSortedShortestTaskList().toString();
-    }
+    // public String getSortedShortestTaskList(String courseName){
+    //     return courseMap.get(courseName).getSortedShortestTaskList().toString();
+    // }
 
-    public String getSortedLongestTaskList(String courseName){
-        return courseMap.get(courseName).getSortedLongestTaskList().toString();
-    }
+    // public String getSortedLongestTaskList(String courseName){
+    //     return courseMap.get(courseName).getSortedLongestTaskList().toString();
+    // }
 
     public String getCoursesWithTasks(){
         return courseMap.keySet().toString();
@@ -93,6 +93,8 @@ public class TasklyController {
         Course course = courseMap.get(courseName);
         return course != null && course.completeTask(taskName);
     }
+
+
 
     // Shows tasks from all courses by date, without changing queue order.
     // public String getSortedTasks() {
@@ -130,10 +132,12 @@ public class TasklyController {
             case 1:
                 // System.out.println("coming here 1");
                 tasks = new ArrayList<>(course.getSortedShortestTaskList());
+                tasks.sort(Comparator.comparingInt(Task::getMinsToComplete));
                 break;
             case 2:
                 // System.out.println("coming here 2");
                 tasks = new ArrayList<>(course.getSortedLongestTaskList());
+                tasks.sort(Comparator.comparingInt(Task::getMinsToComplete).reversed());
                 break;
             default:
                 break;
