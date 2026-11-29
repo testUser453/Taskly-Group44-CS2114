@@ -45,20 +45,36 @@ public class Course {
         if(taskQ.isEmpty()){
             return null;
         }
-
-        // switch (val) {
-        //     // This is the case where the top most task is on the regular Queue
-        //     case 0:
-                
-        //         break;
         
-        //     default:
-        //         break;
-        // }
-        Task removed = taskQ.remove();
-        shortestTimeQ.remove(removed);
-        longestTimeQ.remove(removed);
-        return removed;
+        Task toBeRemoved = null;
+        switch (val) {
+            // This is the case where the top most task is on the regular Queue
+            case 0:
+                toBeRemoved = taskQ.remove();
+
+            // This is the case where the top most task on shortestTime Queue is removed
+            case 1:
+                toBeRemoved = shortestTimeQ.remove();
+
+            // This is the case where the top most task on the longestTime Queue is removed
+            case 2:
+                toBeRemoved = longestTimeQ.remove();
+
+            default:
+                break;
+        }
+        if(taskQ.contains(toBeRemoved)){
+            taskQ.remove(toBeRemoved);
+        }
+        
+        if(shortestTimeQ.contains(toBeRemoved)){
+            shortestTimeQ.remove(toBeRemoved);
+        }
+
+        if(longestTimeQ.contains(toBeRemoved)){
+            longestTimeQ.remove(toBeRemoved);
+        }
+        return toBeRemoved;
     }
 
     public String getName(){
