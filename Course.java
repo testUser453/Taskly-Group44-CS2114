@@ -1,16 +1,32 @@
 import java.util.LinkedList;
 import java.util.Queue;
+import java.util.PriorityQueue;
+import java.util.Comparator;
 // import java.util.EmptyQueueException; for some reason this is also giving me an error
 
 public class Course {
     private Queue<Task> taskQ;
+    private PriorityQueue<Task> shortestTimeQ;
+    private PriorityQueue<Task> longestTimeQ;
     private String name;
+    private Comparator byShortestTime;
+    private Comparator byLongestTime;
 
     public Course(String course_name){
         if (course_name == null || course_name.trim().isEmpty()) {
             throw new IllegalArgumentException("Course name cannot be blank.");
         }
+        
+        // Initialize all the comparators
+        byShortestTime = Comparator.comparingInt(Task::getMinsToComplete);
+        byLongestTime = Comparator.comparingInt(Task::getMinsToComplete).reversed();
+
+        // Initialize all Queues
         taskQ = new LinkedList<>();
+        shortestTimeQ = new PriorityQueue<Task>(byShortestTime);
+        longestTimeQ = new PriorityQueue<Task>(byLongestTime);
+
+        // Properly initialize name
         name = course_name.trim();
     }
 
@@ -19,15 +35,30 @@ public class Course {
             throw new IllegalArgumentException("Task cannot be null.");
         }
         taskQ.add(taskToAdd);
+        shortestTimeQ.add(taskToAdd);
+        longestTimeQ.add(taskToAdd);
     }
 
     //THIS CODE DOES NOT THROW EXCEPTIONS EVEN THOUGH IT PROBABLY SHOULD. FOR BAD INPUTS, THIS DEFINITELY NEEDS TO BE FIXED.
     //BUT FOR NOW, if "null" is returned, then no elements exist in the Queue
-    public Task removeTask(){
+    public Task removeTask(int val){
         if(taskQ.isEmpty()){
             return null;
         }
-        return taskQ.remove();
+
+        // switch (val) {
+        //     // This is the case where the top most task is on the regular Queue
+        //     case 0:
+                
+        //         break;
+        
+        //     default:
+        //         break;
+        // }
+        Task removed = taskQ.remove();
+        shortestTimeQ.remove(removed);
+        longestTimeQ.remove(removed);
+        return removed;
     }
 
     public String getName(){

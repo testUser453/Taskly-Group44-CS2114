@@ -66,7 +66,7 @@ public class TasklyView {
                     
                     System.out.println("\nOptions:\n"
                         + "-To see the next task, type the 'course_name'\n"
-                        + "-To see all tasks sorted by number of minutes for a course, type 'sorted'\n"
+                        + "-To see all tasks sorted by number of minutes for a course, type 'sorted'\n"  // consider removing this because you are going to do the following
                         + "-To get out of the actions menu, type 'done'\n");
 
                     String nL = scanner.nextLine();
