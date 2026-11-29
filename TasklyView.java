@@ -7,14 +7,20 @@ public class TasklyView {
         Scanner scanner = new Scanner(System.in);
         TasklyController taskManager = new TasklyController();
 
-        System.out.println("Hello! Welcome to Taskly!");
+        System.out.println("\u001B[35m\u001B[1mHello! Welcome to Taskly!\u001B[0m");
         
+        System.out.println("\u001B[35m\u001B[1m");
+        System.out.println("========================================");
+        System.out.println("          Welcome to Taskly!");
+        System.out.println("========================================");
+        System.out.println("\u001B[0m");
+
         boolean run = true;
         while(run){
-            System.out.println("\nTo input a task, type TASK. To do an action, type an ACTION. If you are done interacting with the program, type EXIT");
+            System.out.println("\n\u001B[36m\u001B[1mTo input a task, type \u001B[34mTASK\u001B[36m. To do an action, type \u001B[34mACTION\u001B[36m. If you are done interacting with the program, type \u001B[34mEXIT\u001B[0m");
             String command = scanner.nextLine();
             if (!command.equals("TASK") && !command.equals("ACTION") && !command.equals("EXIT")) {
-                System.out.println("Invalid command. Please try again.");
+                System.out.println("\u001B[31mInvalid command. Please try again.\u001B[0m");
                 continue;
             }
 
@@ -27,30 +33,30 @@ public class TasklyView {
                 // while(task)
                 boolean task = true;
                 while(task){
-                    System.out.println("\nPlease input your tasks in the following format:\n'course_name assignment_name num_mins_to_complete'\nExample: 'CS_2114 sunday_lessons 60'. If you are done adding tasks, type 'done':");
+                    System.out.println("\n\u001B[33mPlease input your tasks in the following format:\n'course_name assignment_name num_mins_to_complete'\nExample: '\u001B[34mCS_2114 sunday_lessons 60\u001B[33m'. If you are done adding tasks, type '\u001B[34mdone\u001B[33m':\u001B[0m");
                     String inStr = scanner.nextLine();
                     if(inStr.equals("done")){
                         break;
                     }
                     String[] arr = inStr.split(" ");
                     if(arr.length != 3){
-                        System.out.println("Incorrect number of arguments");
+                        System.out.println("\u001B[31mIncorrect number of arguments\u001B[0m");
                         continue;
                     }
                     try {
                         Integer.parseInt(arr[2]);
                     } catch (Exception e){
-                        System.out.println("Incorrect input for number");
+                        System.out.println("\u001B[31mIncorrect input for number\u001B[0m");
                         continue;
                     }
                     // System.out.println("started adding all the arguments");
                     
                     try {
                         taskManager.addTask(arr[0], arr[1], arr[2]);
-                        System.out.println("Task added!");
+                        System.out.println("\u001B[32mTask added!\u001B[0m");
                     }
                     catch (IllegalArgumentException e) {
-                        System.out.println(e.getMessage());
+                        System.out.println("\u001B[31m" + e.getMessage() + "\u001B[0m");
                     }
 
                     // System.out.println("finished adding all arguments");
@@ -64,11 +70,11 @@ public class TasklyView {
                 boolean action = true;
                 while(action){
                     
-                    System.out.println("\nOptions:\n"
-                        + "-To get the next task, type the 'course_name'\n"
-                        + "-To see all tasks sorted by shortest number of minutes for a course, type 'see sorted shortest'\n"  // consider removing this because you are going to do the following
-                        + "-To see all tasks sorted by longest number of minutes for a course, type 'see sorted longest'\n"
-                        + "-To get out of the actions menu, type 'done'\n");
+                    System.out.println("\n\u001B[36m\u001B[1mOptions:\u001B[0m\n"
+                        + "\u001B[33m-To get the next task, type the \u001B[34m'course_name'\u001B[0m\n"
+                        + "\u001B[33m-To see all tasks sorted by shortest number of minutes for a course, type \u001B[34m'see sorted shortest'\u001B[0m\n"
+                        + "\u001B[33m-To see all tasks sorted by longest number of minutes for a course, type \u001B[34m'see sorted longest'\u001B[0m\n"
+                        + "\u001B[33m-To get out of the actions menu, type \u001B[34m'done'\u001B[0m\n");
 
                     String nL = scanner.nextLine();
                     if(nL.equals("done")){
@@ -77,41 +83,41 @@ public class TasklyView {
                     
 
                     if(nL.equals("see sorted shortest")){
-                       System.out.println("Please type in course name");
+                       System.out.println("\u001B[33mPlease type in course name\u001B[0m");
                        nL = scanner.nextLine();
                        String result = taskManager.getStringFormat(nL, 1);
                        if(result.equals("No tasks available.")){
-                            System.out.println("Either this course does not exist or no task items are in this course");
+                            System.out.println("\u001B[31mEither this course does not exist or no task items are in this course\u001B[0m");
                             continue;
                        }
-                       System.out.println(result);
+                       System.out.println("\u001B[32m" + result + "\u001B[0m");
                        continue;
                     }
                     
                     if(nL.equals("see sorted longest")){
-                       System.out.println("Please type in course name");
+                       System.out.println("\u001B[33mPlease type in course name\u001B[0m");
                        nL = scanner.nextLine();
                        String result = taskManager.getStringFormat(nL, 2);
                        if(result.equals("No tasks available.")){
-                            System.out.println("Either this course does not exist or no task items are in this course");
+                            System.out.println("\u001B[31mEither this course does not exist or no task items are in this course\u001B[0m");
                             continue;
                        }
-                       System.out.println(result);
+                       System.out.println("\u001B[32m" + result + "\u001B[0m");
                        continue;
                     }
                     // System.out.println("code comes here 1");
                     String courseName = nL;
                     if(taskManager.getNextTask(courseName).equals("error")){
-                        System.out.println("You have either completed all tasks for this course, this course does not exist, or this command does not exist");
+                        System.out.println("\u001B[31mYou have either completed all tasks for this course, this course does not exist, or this command does not exist\u001B[0m");
                         continue;
                     }
                     
                     int taskToRemove;
-                    System.out.println("1. Next Task in Queue: " + taskManager.getNextTask(courseName));
-                    System.out.println("2. Shortest Task in Queue: " + taskManager.getNextShortestTask(courseName));
-                    System.out.println("3. Longest Task in Queue: " + taskManager.getNextLongestTask(courseName));
+                    System.out.println("\u001B[33m1. Next Task in Queue: \u001B[32m" + taskManager.getNextTask(courseName) + "\u001B[0m");
+                    System.out.println("\u001B[33m2. Shortest Task in Queue: \u001B[32m" + taskManager.getNextShortestTask(courseName) + "\u001B[0m");
+                    System.out.println("\u001B[33m3. Longest Task in Queue: \u001B[32m" + taskManager.getNextLongestTask(courseName) + "\u001B[0m");
                     
-                    System.out.println("\nWhen you are finished with any of the tasks above, type the number. If you want to worry about a different action, click enter");
+                    System.out.println("\n\u001B[33mWhen you are finished with any of the tasks above, type the number. If you want to worry about a different action, click enter\u001B[0m");
                     nL = scanner.nextLine();
                     if(nL.equals("1")){
                         taskManager.removeTask(courseName, 1);
@@ -143,3 +149,4 @@ public class TasklyView {
         }
     }
 }
+
