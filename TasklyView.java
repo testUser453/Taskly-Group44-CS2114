@@ -7,8 +7,6 @@ public class TasklyView {
         Scanner scanner = new Scanner(System.in);
         TasklyController taskManager = new TasklyController();
 
-        System.out.println("\u001B[35m\u001B[1mHello! Welcome to Taskly!\u001B[0m");
-        
         System.out.println("\u001B[35m\u001B[1m");
         System.out.println("========================================");
         System.out.println("          Welcome to Taskly!");
