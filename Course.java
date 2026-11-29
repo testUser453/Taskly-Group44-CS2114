@@ -49,15 +49,15 @@ public class Course {
         Task toBeRemoved = null;
         switch (val) {
             // This is the case where the top most task is on the regular Queue
-            case 0:
+            case 1:
                 toBeRemoved = taskQ.remove();
 
             // This is the case where the top most task on shortestTime Queue is removed
-            case 1:
+            case 2:
                 toBeRemoved = shortestTimeQ.remove();
 
             // This is the case where the top most task on the longestTime Queue is removed
-            case 2:
+            case 3:
                 toBeRemoved = longestTimeQ.remove();
 
             default:
@@ -93,6 +93,21 @@ public class Course {
         return taskQ.peek();
     }
 
+    public Task peekShortestTask(){
+        if(shortestTimeQ.isEmpty()){
+            // throw new EmptyQueueException(); FOR SOME REASON, THIS IS RETURNING AN ERROR. IDK WHY
+            return null;
+        }
+        return shortestTimeQ.peek();
+    }
+
+    public Task peekLongestTask(){
+        if(longestTimeQ.isEmpty()){
+            return null;
+        }
+        return longestTimeQ.peek();
+    }
+
     public int getTaskCount(){
         return taskQ.size();
     }
@@ -100,6 +115,14 @@ public class Course {
     // A copy keeps the original queue order unchanged when sorting.
     public LinkedList<Task> getTaskList() { 
         return new LinkedList<>(taskQ); 
+    }
+
+    public LinkedList<Task> getSortedShortestTaskList() {
+        return new LinkedList<>(shortestTimeQ);
+    }
+
+    public LinkedList<Task> getSortedLongestTaskList() {
+        return new LinkedList<>(longestTimeQ);
     }
     
     public boolean completeTask(String taskName) {

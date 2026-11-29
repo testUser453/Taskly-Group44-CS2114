@@ -45,12 +45,30 @@ public class TasklyController {
         return course.peekNextTask().toString();
     }
 
+    public String getNextShortestTask(String courseName){
+        Course course = courseMap.get(courseName);
+        if (course == null || course.peekShortestTask() == null) {
+            // return "There are no tasks left for this course, or the course doesn't exist";
+            return "error";
+        }
+        return course.peekShortestTask().toString();
+    }
+
+    public String getNextLongestTask(String courseName){
+        Course course = courseMap.get(courseName);
+        if (course == null || course.peekLongestTask() == null) {
+            // return "There are no tasks left for this course, or the course doesn't exist";
+            return "error";
+        }
+        return course.peekLongestTask().toString();
+    }
+
     // Removes and returns task that was recently removed 
     // this code DOES NOT account for exceptions that could be thrown from Course's removeTask() method
     // this returns null if the courseMap does not contain the course.
-    public Task removeTask(String courseName) {
+    public Task removeTask(String courseName, int style) {
         Course course = courseMap.get(courseName);
-        return course == null ? null : course.removeTask();
+        return course == null ? null : course.removeTask(style);
     }
 
     public String getCourseTaskList(String courseName){
@@ -88,7 +106,7 @@ public class TasklyController {
         return result.toString();
     }
 
-    public String getSortedByMins(String courseName) {
+    public String getStringFormat(String courseName, int sortStyle) {
         Course course = courseMap.get(courseName);
 
         if (course == null || course.getTaskCount() == 0) {
@@ -96,10 +114,17 @@ public class TasklyController {
         }
 
         // Make a copy of the course's queue
-        ArrayList<Task> tasks = new ArrayList<>(course.getTaskList());
-
-        // Sort tasks by minutes required, from least to greatest
-        tasks.sort(Comparator.comparingInt(Task::getMinsToComplete));
+        ArrayList<Task> tasks = null;
+        switch (sortStyle){
+            case 0:
+                tasks = new ArrayList<>(course.getTaskList());
+            case 1:
+                tasks = new ArrayList<>(course.getSortedShortestTaskList());
+            case 2:
+                tasks = new ArrayList<>(course.getSortedLongestTaskList());
+            default:
+                break;
+        }
 
         // Build the result string
         StringBuilder result = new StringBuilder();
@@ -110,5 +135,7 @@ public class TasklyController {
 
         return result.toString();
     }
+
+
 
 }

@@ -65,8 +65,9 @@ public class TasklyView {
                 while(action){
                     
                     System.out.println("\nOptions:\n"
-                        + "-To see the next task, type the 'course_name'\n"
-                        + "-To see all tasks sorted by number of minutes for a course, type 'sorted'\n"  // consider removing this because you are going to do the following
+                        + "-To get the next task, type the 'course_name'\n"
+                        + "-To see all tasks sorted by shortest number of minutes for a course, type 'see sorted shortest'\n"  // consider removing this because you are going to do the following
+                        + "-To see all tasks sorted by longest number of minutes for a course, type 'see sorted longest'\n"
                         + "-To get out of the actions menu, type 'done'\n");
 
                     String nL = scanner.nextLine();
@@ -74,17 +75,11 @@ public class TasklyView {
                         break;
                     }
                     
-                    // if(nL.equals("sorted")){
-                    //    System.out.println("Please type in course name");
-                    //    nL = scanner.nextLine();
-                    //    System.out.println(taskManager.getSortedByMins(nL));
-                    //    continue;
-                    // }
 
-                    if(nL.equals("sorted")){
+                    if(nL.equals("see sorted shortest")){
                        System.out.println("Please type in course name");
                        nL = scanner.nextLine();
-                       String result = taskManager.getSortedByMins(nL);
+                       String result = taskManager.getStringFormat(nL, 1);
                        if(result.equals("No tasks available.")){
                             System.out.println("Either this course does not exist or no task items are in this course");
                             continue;
@@ -93,19 +88,41 @@ public class TasklyView {
                        continue;
                     }
                     
+                    if(nL.equals("see sorted longest")){
+                       System.out.println("Please type in course name");
+                       nL = scanner.nextLine();
+                       String result = taskManager.getStringFormat(nL, 2);
+                       if(result.equals("No tasks available.")){
+                            System.out.println("Either this course does not exist or no task items are in this course");
+                            continue;
+                       }
+                       System.out.println(result);
+                       continue;
+                    }
                     // System.out.println("code comes here 1");
                     String courseName = nL;
                     if(taskManager.getNextTask(courseName).equals("error")){
                         System.out.println("You have either completed all tasks for this course, or your this course does not exist");
                         continue;
                     }
-
-                    System.out.println(taskManager.getNextTask(courseName));
                     
-                    System.out.println("\nWhen you are finished with this task type 'finished'. If you want to worry about a different action, type 'other'");
+                    int taskToRemove;
+                    System.out.println("1. Next Task in Queue: " + taskManager.getNextTask(courseName));
+                    System.out.println("2. Shortest Task in Queue: " + taskManager.getNextShortestTask(courseName));
+                    System.out.println("3. Longest Task in Queue: " + taskManager.getNextLongestTask(courseName));
+                    
+                    System.out.println("\nWhen you are finished with any of the tasks above, type the number. If you want to worry about a different action, click enter");
                     nL = scanner.nextLine();
-                    if(nL.equals("finished")){
-                        taskManager.removeTask(courseName);
+                    if(nL.equals("1")){
+                        taskManager.removeTask(courseName, 1);
+                        continue;
+                    }
+                    if(nL.equals("2")){
+                        taskManager.removeTask(courseName, 2);
+                        continue;
+                    }
+                    if(nL.equals("3")){
+                        taskManager.removeTask(courseName, 3);
                         continue;
                     }
                     if(nL.equals("other")){
