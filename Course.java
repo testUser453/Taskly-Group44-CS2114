@@ -51,27 +51,30 @@ public class Course {
             // This is the case where the top most task is on the regular Queue
             case 1:
                 toBeRemoved = taskQ.remove();
-
+                break;
             // This is the case where the top most task on shortestTime Queue is removed
             case 2:
                 toBeRemoved = shortestTimeQ.remove();
-
+                break;
             // This is the case where the top most task on the longestTime Queue is removed
             case 3:
                 toBeRemoved = longestTimeQ.remove();
-
+                break;
             default:
                 break;
         }
         if(taskQ.contains(toBeRemoved)){
+            // System.out.println("Course.java came here 1");
             taskQ.remove(toBeRemoved);
         }
         
         if(shortestTimeQ.contains(toBeRemoved)){
+            // System.out.println("Course.java came here 2");
             shortestTimeQ.remove(toBeRemoved);
         }
 
         if(longestTimeQ.contains(toBeRemoved)){
+            // System.out.println("Course.java came here 3");
             longestTimeQ.remove(toBeRemoved);
         }
         return toBeRemoved;

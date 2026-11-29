@@ -102,7 +102,7 @@ public class TasklyView {
                     // System.out.println("code comes here 1");
                     String courseName = nL;
                     if(taskManager.getNextTask(courseName).equals("error")){
-                        System.out.println("You have either completed all tasks for this course, or your this course does not exist");
+                        System.out.println("You have either completed all tasks for this course, this course does not exist, or this command does not exist");
                         continue;
                     }
                     
@@ -115,14 +115,23 @@ public class TasklyView {
                     nL = scanner.nextLine();
                     if(nL.equals("1")){
                         taskManager.removeTask(courseName, 1);
+                        // System.out.println("Shortest List: " + taskManager.getSortedShortestTaskList(courseName));
+                        // System.out.println("Longest List: " + taskManager.getSortedLongestTaskList(courseName));
+                        // System.out.println("List as is: " + taskManager.getCourseTaskList(courseName));
                         continue;
                     }
                     if(nL.equals("2")){
                         taskManager.removeTask(courseName, 2);
+                        // System.out.println("Shortest List: " + taskManager.getSortedShortestTaskList(courseName));
+                        // System.out.println("Longest List: " + taskManager.getSortedLongestTaskList(courseName));
+                        // System.out.println("List as is: " + taskManager.getCourseTaskList(courseName));
                         continue;
                     }
                     if(nL.equals("3")){
                         taskManager.removeTask(courseName, 3);
+                        // System.out.println("Shortest List: " + taskManager.getSortedShortestTaskList(courseName));
+                        // System.out.println("Longest List: " + taskManager.getSortedLongestTaskList(courseName));
+                        // System.out.println("List as is: " + taskManager.getCourseTaskList(courseName));
                         continue;
                     }
                     if(nL.equals("other")){

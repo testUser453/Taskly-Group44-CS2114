@@ -76,6 +76,14 @@ public class TasklyController {
         return course == null ? null : course.getTasks();
     }
 
+    public String getSortedShortestTaskList(String courseName){
+        return courseMap.get(courseName).getSortedShortestTaskList().toString();
+    }
+
+    public String getSortedLongestTaskList(String courseName){
+        return courseMap.get(courseName).getSortedLongestTaskList().toString();
+    }
+
     public String getCoursesWithTasks(){
         return courseMap.keySet().toString();
     }
@@ -87,24 +95,24 @@ public class TasklyController {
     }
 
     // Shows tasks from all courses by date, without changing queue order.
-    public String getSortedTasks() {
-        ArrayList<Task> tasks = new ArrayList<>();
-        for (Course course : courseMap.values()) {
-            tasks.addAll(course.getTaskList());
-        }
-        tasks.sort(Comparator.comparing(Task::getDueDate,
-            Comparator.nullsLast(Comparator.comparing(date ->
-                java.time.LocalDate.parse(date,
-                    java.time.format.DateTimeFormatter.ofPattern("MM/dd/uuuu"))))));
-        if (tasks.isEmpty()) {
-            return "No tasks available.";
-        }
-        StringBuilder result = new StringBuilder();
-        for (Task task : tasks) {
-            result.append(task).append("\n");
-        }
-        return result.toString();
-    }
+    // public String getSortedTasks() {
+    //     ArrayList<Task> tasks = new ArrayList<>();
+    //     for (Course course : courseMap.values()) {
+    //         tasks.addAll(course.getTaskList());
+    //     }
+    //     tasks.sort(Comparator.comparing(Task::getDueDate,
+    //         Comparator.nullsLast(Comparator.comparing(date ->
+    //             java.time.LocalDate.parse(date,
+    //                 java.time.format.DateTimeFormatter.ofPattern("MM/dd/uuuu"))))));
+    //     if (tasks.isEmpty()) {
+    //         return "No tasks available.";
+    //     }
+    //     StringBuilder result = new StringBuilder();
+    //     for (Task task : tasks) {
+    //         result.append(task).append("\n");
+    //     }
+    //     return result.toString();
+    // }
 
     public String getStringFormat(String courseName, int sortStyle) {
         Course course = courseMap.get(courseName);
@@ -118,10 +126,15 @@ public class TasklyController {
         switch (sortStyle){
             case 0:
                 tasks = new ArrayList<>(course.getTaskList());
+                break;
             case 1:
+                // System.out.println("coming here 1");
                 tasks = new ArrayList<>(course.getSortedShortestTaskList());
+                break;
             case 2:
+                // System.out.println("coming here 2");
                 tasks = new ArrayList<>(course.getSortedLongestTaskList());
+                break;
             default:
                 break;
         }
@@ -134,6 +147,18 @@ public class TasklyController {
         }
 
         return result.toString();
+
+        // String result = "";
+        // for(int i = 0; i < tasks.size(); i++){
+        //     result = result + tasks.get(i);
+        //     if(i != tasks.size() - 1){
+        //         result = result + ", ";
+        //     }
+        // }
+
+        // return result;
+
+        
     }
 
 

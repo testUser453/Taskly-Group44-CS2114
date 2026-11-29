@@ -62,8 +62,8 @@ public class Task {
     }
 
     public String toString(){
-        return "Task Name: " + name + " Total Mins to complete task: " + mins 
-            + " Due Date of task: " + (dueDate == null ? "Not set" : dueDate) + " Completed: " + completed;
+        return "Task Name: " + name + ", Total Mins to complete task: " + mins 
+            + ", Due Date of task: " + (dueDate == null ? "Not set" : dueDate) + ", Completed: " + completed;
     }
 
     public boolean isCompleted() {
