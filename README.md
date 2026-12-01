@@ -185,7 +185,7 @@ Run Taskly with the driver: TasklyModelDriver
 (In the driver, tasks have to be added and removed manually with the methods in TasklyManager)
 
 ```bash
-java TasklyModelDriver
+java TasklyDriver
 ```
 
 Run Taskly with UI:
@@ -205,7 +205,7 @@ Example task input:
 CS_2114 weekly_homework 60
 ```
 
-The `ACTION` menu allows users to view all tasks for a course, view the next task, or remove the next task.
+The `ACTION` menu allows users to view all tasks for a course, view the next task in a task list sorted by shortest number of minutes per task, view the next task in a task list sorted by longest number of minutes per task or remove the next task.
 
 # To test our program:
 
