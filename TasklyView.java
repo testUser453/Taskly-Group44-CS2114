@@ -111,11 +111,12 @@ public class TasklyView {
                     }
                     
                     int taskToRemove;
+                    System.out.println("Here are the possible tasks you can complete:");
                     System.out.println("\u001B[33m1. Next Task in Queue: \u001B[32m" + taskManager.getNextTask(courseName) + "\u001B[0m");
                     System.out.println("\u001B[33m2. Shortest Task in Queue: \u001B[32m" + taskManager.getNextShortestTask(courseName) + "\u001B[0m");
                     System.out.println("\u001B[33m3. Longest Task in Queue: \u001B[32m" + taskManager.getNextLongestTask(courseName) + "\u001B[0m");
                     
-                    System.out.println("\n\u001B[33mWhen you are finished with any of the tasks above, type the number. If you want to worry about a different action, click enter\u001B[0m");
+                    System.out.println("\n\u001B[33mWhen you are finished with any of the tasks above, type the number of the task you completed. If you want to worry about a different action, click enter\u001B[0m");
                     nL = scanner.nextLine();
                     if(nL.equals("1")){
                         taskManager.removeTask(courseName, 1);
