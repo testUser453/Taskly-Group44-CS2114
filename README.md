@@ -1,128 +1,174 @@
-# Taskly: Deliverable 4
+# Taskly
 
 ## Project Overview
 
-Taskly is a Java task manager that helps students organize assignments for their classes. Users can add tasks, view assignments for a course, and remove completed tasks. The program uses a text-based menu and stores each course's assignments in a queue.
+Taskly is a Java-based task management program designed to help
+students organize their assignments and manage their academic workload.
+Users can add assignments, organize tasks by course, view upcoming
+assignments, and mark assignments as completed.
 
-Our goal is to create a simple way for students to keep track of their assignments and view them in order of their due dates.
+The program uses a text-based menu and follows the
+Model-View-Controller (MVC) design pattern. Each course stores its
+assignments in a queue using Java's built-in LinkedList.
 
-## Reflection
+## Project Features
 
-### What Changed From Our Specification?
+- Add and store assignments for multiple courses.
+- Store assignment names, estimated completion times, and due dates.
+- View assignments for a specific course.
+- View and remove the next assignment in a course queue.
+- Sort assignments by due date without modifying the original queue.
+- Mark assignments as completed without immediately removing them.
+- Validate user input and handle invalid values.
+- Test model and controller functionality using JUnit.
 
-Our original specification planned for a Model-View-Controller (MVC) design with `Task`, `Course`, a custom queue, `TasklyManager`, and `TasklyView`.
+## System Design
 
-In our current prototype, we kept the main classes but decided to use Java's built-in `LinkedList` through the `Queue<Task>` interface instead of writing our own queue class. This allowed us to focus on connecting the classes and getting the program running.
+Taskly follows the Model-View-Controller (MVC) design pattern
+to separate user interaction from the program's data and logic.
 
-We also made a few changes to our methods. Our `addTask()` method currently takes three String parameters: the course name, task name, and estimated minutes. We originally planned to include due dates, but we have not added them to the input system yet. The `Task` class already has a String field for due dates.
+### Model
 
-Our specification also planned for validation of incorrect inputs. We added validation in `TasklyController.addTask()` for blank course names and invalid minute values. However, we still need to check every possible invalid value, including blank task names and negative minutes.
+- `Task.java`: Stores assignment information, including the
+  assignment name, estimated minutes, due date, and completion status.
+- `Course.java`: Stores and manages a queue of Task objects
+  for an individual course.
 
-### How Did Our Design Absorb the Change?
+### View
 
-For our new feature, we added the ability to mark assignments as completed without immediately removing them.
+- `TasklyView.java`: Handles user input through Scanner,
+  displays the menu, and prints program results.
 
-We added a `completeTask()` method to `TasklyController` that communicates with the appropriate `Course` and completes the specified task. This allows assignments to have a completion status rather than only being removed from the queue.
+### Controller
 
-Our implementation also includes `getSortedTasks()`, which gathers tasks across courses and sorts them by due date without changing the original queue order.
+- `TasklyController.java`: Manages courses and assignments
+  and connects the view to the model.
 
-The main classes involved in our task management logic are `TasklyController`, `Course`, and `Task`. The view must also provide a way for users to access the completion feature.
+### Driver
 
-Our original prediction was that `Task.java`, `TasklyManager.java`, and `TasklyView.java` would need modifications, while `Course.java` would remain mostly unchanged. In the current implementation, we used `TasklyController` instead of `TasklyManager`, and the completion functionality also involves the course management logic.
+- `TasklyDriver.java`: Provides a separate way to interact
+  with and demonstrate the program's functionality.
 
-### Did the Change Cross the Model/View Line?
+## Changes From Our Original Specification
 
-Our model classes can work without the view. `Task` stores assignment information, and `Course` manages a queue of tasks. Neither class needs Scanner or user input to work.
+Our original specification planned for a custom LinkedQueue,
+an ArrayList to store courses, and a TasklyManager class.
 
-`TasklyController` manages the courses and tasks, while `TasklyView` handles user interaction and printing messages.
+During development, we decided to use Java's built-in LinkedList
+through the Queue interface instead of creating our own queue.
+This allowed us to focus more on the functionality of Taskly.
 
-User actions in the view communicate with `TasklyController`, which updates the model. The view then retrieves information through the controller to display the current state.
+We also switched to a HashMap to make it easier to access
+courses by their names. The functionality of TasklyManager
+was moved into TasklyController to simplify the controller
+structure.
 
-We did not have to move input or output code into the model to implement the task management logic. The main separation between the model and view is still the same as our specification.
+Another change was storing due dates as Strings instead of
+LocalDate objects. Date validation and parsing were added
+to support valid dates and sorting.
 
-### What Changed From Our D3 Plan?
+Although our implementation changed throughout the project,
+our original goal of helping students manage assignments
+remained the same.
 
-We originally planned to use a custom queue implementation, but decided to use Java's built-in `LinkedList` through the `Queue<Task>` interface instead.
+## D4 Change Feature
 
-We also originally planned to use `TasklyManager` as our manager class, but renamed it to `TasklyController`.
+Our change feature for Deliverable 4 was assignment completion
+tracking. This feature allows users to mark assignments as
+completed without immediately removing them from their course queue.
 
-Our `addTask()` method currently accepts three String parameters rather than including a due date. We also expanded our implementation with task completion and sorting functionality.
+Implementing this feature required changes across our main classes:
 
-We added validation for blank course names and invalid minute values, but still need to expand our validation and testing to cover additional bad inputs.
+- `Task.java` stores the completion status of an assignment.
+- `Course.java` locates and completes the appropriate task.
+- `TasklyController.java` connects the completion functionality
+  to the appropriate course.
+- `TasklyView.java` provides access to the completion feature
+  through the user interface.
 
-### What Doesn't Work Yet?
+We also added JUnit tests to check completion functionality
+and related edge cases.
 
-Our prototype can add, view, and remove tasks, but some parts of our MVP are still incomplete.
+## Stretch Goals
 
-- Users cannot enter due dates when adding assignments.
-- We still need to fully test sorting assignments from earliest to latest due date.
-- The program does not reject every invalid input, such as negative minutes or blank task names.
-- Some empty queue cases still require more consistent error handling.
-- We need to ensure the completion feature is fully accessible through the view.
-- Additional independent model tests and bad-input cases are still needed.
+Our original stretch goals included completion tracking,
+course filtering, priority levels, deadline warnings,
+and editing or deleting assignments.
 
-These are the main issues we plan to address in the final build.
+We implemented completion tracking and the ability to view
+assignments for individual courses. We also implemented
+removal of assignments through the course queue.
 
-## Next Steps
+Our main priority was completing the core functionality
+before implementing additional optional features.
 
-### Remaining MVP Features
+## Testing and Input Validation
 
-For the final build, we plan to finish the remaining MVP features in this order:
+We created JUnit test classes to test the functionality
+of our model and controller independently of the view.
 
-1. **Add due dates:** Update `TasklyController.addTask()` and `TasklyView` so users can enter a due date in `MM/DD/YYYY` format.
-2. **Validate inputs:** Check for blank names, invalid or negative minutes, impossible dates, missing courses, and empty queues.
-3. **Finish completion functionality:** Ensure users can mark assignments as completed through the view and see their completion status.
-4. **Improve sorting:** Ensure tasks from different courses are displayed from earliest to latest due date without changing their original queue order.
-5. **Improve the menu:** Update the text menu to display sorted assignments and provide clearer messages.
-6. **Finish testing:** Write and run tests for all core model methods, sorting, completion functionality, and invalid inputs.
+Our tests cover areas such as:
 
-### Stretch Goals
+- Task creation and assignment information.
+- Invalid assignment names and estimated minutes.
+- Due-date validation.
+- Adding and removing tasks from queues.
+- Empty queues and nonexistent courses.
+- Assignment completion tracking.
+- Duplicate task names.
 
-Our main priority is completing the MVP before adding extra features.
+Keeping the model separate from the view allowed us to
+test the task and course functionality without running
+the text-based menu.
 
-We plan to attempt the ability to edit an existing assignment if we have enough time after finishing the required features and tests.
+## Final Reflection
 
-We will postpone other optional features until the core task management system is working correctly.
+Throughout the development of Taskly, we gained a better
+understanding of separation of concerns and how MVC works
+in an actual program.
 
-### Three-Minute Demo
+Keeping the model and view separate made it easier to
+test individual classes and identify errors. However,
+MVC sometimes added extra work because even simple
+features required communication between multiple classes.
 
-Our planned demonstration will follow this sequence:
+Adding our completion tracking feature during Deliverable 4
+showed us how a single feature could affect several parts
+of the program.
 
-1. **Introduction:** Briefly explain Taskly and its purpose.
-2. **Adding tasks:** Demonstrate adding assignments for multiple courses.
-3. **Viewing tasks:** Show how users can retrieve the next assignment for a specific course.
-4. **Completing tasks:** Demonstrate marking an assignment as completed without immediately removing it.
-5. **Sorting:** Show how assignments from multiple courses can be displayed by due date.
-6. **Error handling:** Demonstrate how the program responds to invalid user input.
+If we started the project again, we would establish clearer
+method responsibilities, finalize our data structures earlier,
+and begin writing JUnit tests alongside our implementation.
 
-### Team Responsibilities
+Individual reflections are included in the `writeups/` folder
+of our repository.
 
-| Remaining Work | Team Member |
-|---|---|
-| Due-date input and validation | Aneesh |
-| Sorting assignments | Emma |
-| Menu improvements | Matias |
-| Completion tracking feature | Matias & Aneesh |
-| Model tests and edge cases | Aneesh & Emma |
-| Final testing and README updates | Emma & Matias |
+## Final Attribution
 
-## Attribution
-
-The following table lists the classes and test files in our project and the contributions of each team member.
+The following table lists the classes and test files in
+our project and the contributions of each group member.
 
 | Class or Test File | Contributor(s) | Contribution |
 |---|---|---|
-| `Task.java` | Aneesh & Matias | Wrote, revised, and reviewed task fields and methods |
-| `Course.java` | Aneesh & Emma | Wrote, revised, and reviewed course and queue operations |
-| `TasklyController.java` | Emma & Aneesh | Wrote, revised, and reviewed course and task management |
-| `TasklyView.java` | Matias & Aneesh | Wrote, revised, and reviewed Scanner input and menu |
-| `TasklyControllerTest.java` | Aneesh | Wrote and ran JUnit tests for TasklyController |
-| `CourseTest.java` | Emma | Wrote and ran JUnit tests for Course |
-| `TaskTest.java` | Matias | Wrote and ran JUnit tests for Task |
+| `Task.java` | Aneesh & Matias | Developed and revised task fields, methods, validation, and completion functionality. |
+| `Course.java` | Aneesh & Emma | Developed and revised course management, queue operations, and task functionality. |
+| `TasklyController.java` | Emma & Aneesh | Developed and revised course and task management and connected functionality to the model. |
+| `TasklyView.java` | Matias & Aneesh | Developed and revised Scanner input, menu options, and user interaction. |
+| `TasklyDriver.java` | Aneesh | Developed the driver class to run the program and demonstrate its core functionality. |
+| `TasklyControllerTest.java` | Emma | Developed JUnit tests for controller functionality and invalid inputs. |
+| `CourseTest.java` | Aneesh | Developed JUnit tests for course operations, queue functionality, and edge cases. |
+| `TaskTest.Java` | Matias | Developed JUnit tests for task information, validation, and completion status. |
 
 ### GenAI Use
 
-We used ChatGPT to help review Java code, identify potential problems with input validation, generate suggestions for JUnit test cases, and troubleshoot compilation and test execution. We reviewed the suggested code and are responsible for understanding, verifying, and testing our implementation.
+Since Deliverable 4, we have used GenAI to help compare the implementation
+with the original specification, make the terminal commands look more nice to make the UI look better, and review the final
+deliverable requirements. GenAI was also used to assist
+with updating the README and organizing the project reflection.
+
+We are responsible for reviewing the generated content,
+verifying its accuracy, and ensuring that it reflects
+our actual implementation and contributions.
 
 ## Running the Program
 
