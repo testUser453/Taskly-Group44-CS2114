@@ -125,15 +125,146 @@ public class CourseTest {
         course.addTask(task1);
         course.addTask(task2);
 
-        assertEquals(task1, course.removeTask());
+        assertEquals(task1, course.removeTask(1));
         assertEquals(1, course.getTaskCount());
-        assertEquals(task2, course.removeTask());
+        assertEquals(task2, course.removeTask(1));
         assertEquals(0, course.getTaskCount());
     }
 
     @Test
     public void testRemoveTaskEmpty() {
-        assertNull(course.removeTask());
+        assertNull(course.removeTask(1));
+        assertNull(course.removeTask(2));
+        assertNull(course.removeTask(3));
+    }
+
+    @Test
+    public void testRemoveShortestTask() {
+        course.addTask(task1);
+        course.addTask(task2);
+
+        assertEquals(task2, course.removeTask(2));
+        assertEquals(1, course.getTaskCount());
+        // Removed from every queue, not just the shortest-time one
+        assertEquals(task1, course.peekNextTask());
+        assertEquals(task1, course.peekShortestTask());
+        assertEquals(task1, course.peekLongestTask());
+    }
+
+    @Test
+    public void testRemoveLongestTask() {
+        course.addTask(task1);
+        course.addTask(task2);
+
+        assertEquals(task1, course.removeTask(3));
+        assertEquals(1, course.getTaskCount());
+        // Removed from every queue, not just the longest-time one
+        assertEquals(task2, course.peekNextTask());
+        assertEquals(task2, course.peekShortestTask());
+        assertEquals(task2, course.peekLongestTask());
+    }
+
+    @Test
+    public void testRemoveTaskInvalidChoice() {
+        course.addTask(task1);
+        course.addTask(task2);
+
+        assertNull(course.removeTask(0));
+        assertNull(course.removeTask(4));
+        assertEquals(2, course.getTaskCount());
+        assertEquals(task1, course.peekNextTask());
+    }
+
+    // -------------------------
+    // peekShortestTask() & peekLongestTask() tests
+    // -------------------------
+
+    @Test
+    public void testPeekShortestTask() {
+        course.addTask(task1);
+        course.addTask(task2);
+
+        assertEquals(task2, course.peekShortestTask());
+        assertEquals(2, course.getTaskCount());
+    }
+
+    @Test
+    public void testPeekLongestTask() {
+        course.addTask(task2);
+        course.addTask(task1);
+
+        assertEquals(task1, course.peekLongestTask());
+        assertEquals(2, course.getTaskCount());
+    }
+
+    @Test
+    public void testPeekShortestAndLongestEmpty() {
+        assertNull(course.peekShortestTask());
+        assertNull(course.peekLongestTask());
+    }
+
+    @Test
+    public void testPeeksDoNotChangeFifoOrder() {
+        course.addTask(task1);
+        course.addTask(task2);
+        course.peekShortestTask();
+        course.peekLongestTask();
+
+        assertEquals(task1, course.peekNextTask());
+    }
+
+    // -------------------------
+    // getSortedShortestTaskList() & getSortedLongestTaskList() tests
+    // -------------------------
+
+    /** Adds tasks out of order: 30, 10, 50, 20, 40 minutes. */
+    private void addFiveUnsortedTasks() {
+        int[] mins = {30, 10, 50, 20, 40};
+        for (int m : mins) {
+            course.addTask(new Task("Task" + m, m));
+        }
+    }
+
+    private String minutesOf(LinkedList<Task> list) {
+        StringBuilder sb = new StringBuilder();
+        for (Task t : list) {
+            sb.append(t.getMinsToComplete()).append(" ");
+        }
+        return sb.toString().trim();
+    }
+
+    @Test
+    public void testGetSortedShortestTaskList() {
+        addFiveUnsortedTasks();
+
+        assertEquals("10 20 30 40 50", minutesOf(course.getSortedShortestTaskList()));
+    }
+
+    @Test
+    public void testGetSortedLongestTaskList() {
+        addFiveUnsortedTasks();
+
+        assertEquals("50 40 30 20 10", minutesOf(course.getSortedLongestTaskList()));
+    }
+
+    @Test
+    public void testGetSortedListsEmpty() {
+        assertEquals(0, course.getSortedShortestTaskList().size());
+        assertEquals(0, course.getSortedLongestTaskList().size());
+    }
+
+    @Test
+    public void testGetSortedListsDoNotChangeQueues() {
+        course.addTask(task1);
+        course.addTask(task2);
+
+        course.getSortedShortestTaskList().clear();
+        course.getSortedLongestTaskList().clear();
+
+        assertEquals(2, course.getTaskCount());
+        assertEquals(task1, course.peekNextTask());
+        assertEquals(task2, course.peekShortestTask());
+        assertEquals(task1, course.peekLongestTask());
     }
 
     // -------------------------

@@ -140,7 +140,7 @@ public class TasklyController {
                 tasks.sort(Comparator.comparingInt(Task::getMinsToComplete).reversed());
                 break;
             default:
-                break;
+                throw new IllegalArgumentException("Sort style must be 0, 1, or 2.");
         }
 
         // Build the result string

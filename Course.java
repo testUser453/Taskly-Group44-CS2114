@@ -9,8 +9,8 @@ public class Course {
     private PriorityQueue<Task> shortestTimeQ;
     private PriorityQueue<Task> longestTimeQ;
     private String name;
-    private Comparator byShortestTime;
-    private Comparator byLongestTime;
+    private Comparator<Task> byShortestTime;
+    private Comparator<Task> byLongestTime;
 
     public Course(String course_name){
         if (course_name == null || course_name.trim().isEmpty()) {
@@ -120,12 +120,18 @@ public class Course {
         return new LinkedList<>(taskQ); 
     }
 
+    // Sort a copy of the FIFO queue: copying a PriorityQueue gives heap order, not sorted order.
+    // List.sort is stable, so tasks with equal minutes stay in the order they were added.
     public LinkedList<Task> getSortedShortestTaskList() {
-        return new LinkedList<>(shortestTimeQ);
+        LinkedList<Task> list = new LinkedList<>(taskQ);
+        list.sort(byShortestTime);
+        return list;
     }
 
     public LinkedList<Task> getSortedLongestTaskList() {
-        return new LinkedList<>(longestTimeQ);
+        LinkedList<Task> list = new LinkedList<>(taskQ);
+        list.sort(byLongestTime);
+        return list;
     }
     
     public boolean completeTask(String taskName) {

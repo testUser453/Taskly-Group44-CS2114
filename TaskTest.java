@@ -25,6 +25,26 @@ class TaskTest {
         assertFalse(t.isCompleted());
     }
 
+    @Test void constructorsRejectNullOrBlankName() {
+        assertThrows(IllegalArgumentException.class, () -> new Task(null, 60));
+        assertThrows(IllegalArgumentException.class, () -> new Task("   ", 60));
+        assertThrows(IllegalArgumentException.class, () -> new Task("", 60, "11/15/2026"));
+    }
+
+    @Test void constructorsRejectZeroOrNegativeMinutes() {
+        assertThrows(IllegalArgumentException.class, () -> new Task("Homework 1", 0));
+        assertThrows(IllegalArgumentException.class, () -> new Task("Homework 1", -5, "11/15/2026"));
+    }
+
+    @Test void threeArgConstructorRejectsInvalidDate() {
+        assertThrows(IllegalArgumentException.class, () -> new Task("Homework 1", 60, "13/45/2026"));
+        assertThrows(IllegalArgumentException.class, () -> new Task("Homework 1", 60, "Next Friday"));
+    }
+
+    @Test void constructorTrimsName() {
+        assertEquals("Homework 1", new Task("  Homework 1  ", 60).getName());
+    }
+
     // ---- name
     @Test void setNameReplacesName() {
         Task t = new Task("Homework 1", 60);
@@ -106,15 +126,15 @@ class TaskTest {
     // ---- toString
     @Test void toStringShowsAllFields() {
         Task t = new Task("Homework 1", 60, "11/15/2026");
-        assertEquals("Task Name: Homework 1 Total Mins to complete task: 60"
-            + " Due Date of task: 11/15/2026 Completed: false", t.toString());
+        assertEquals("Task Name: Homework 1, Total Mins to complete task: 60"
+            + ", Due Date of task: 11/15/2026, Completed: false", t.toString());
     }
 
     @Test void toStringShowsNotSetWhenNoDueDate() {
         Task t = new Task("Homework 1", 60);
         t.setCompleted(true);
-        assertEquals("Task Name: Homework 1 Total Mins to complete task: 60"
-            + " Due Date of task: Not set Completed: true", t.toString());
+        assertEquals("Task Name: Homework 1, Total Mins to complete task: 60"
+            + ", Due Date of task: Not set, Completed: true", t.toString());
     }
 
     // ---- independence

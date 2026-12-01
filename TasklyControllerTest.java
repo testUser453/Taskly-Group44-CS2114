@@ -86,9 +86,44 @@ public class TasklyControllerTest {
     @Test
     public void testGetNextTaskEmptyCourse() {
         controller.addTask("CS_2114", "Homework", "60");
-        controller.removeTask("CS_2114");
+        controller.removeTask("CS_2114", 1);
 
         assertEquals("error", controller.getNextTask("CS_2114"));
+    }
+
+    // -------------------------
+    // getNextShortestTask() & getNextLongestTask() tests
+    // -------------------------
+
+    @Test
+    public void testGetNextShortestTask() {
+        controller.addTask("CS_2114", "Homework", "60");
+        controller.addTask("CS_2114", "Quiz", "30");
+
+        assertTrue(controller.getNextShortestTask("CS_2114").contains("Quiz"));
+    }
+
+    @Test
+    public void testGetNextLongestTask() {
+        controller.addTask("CS_2114", "Quiz", "30");
+        controller.addTask("CS_2114", "Homework", "60");
+
+        assertTrue(controller.getNextLongestTask("CS_2114").contains("Homework"));
+    }
+
+    @Test
+    public void testGetNextShortestAndLongestNonexistentCourse() {
+        assertEquals("error", controller.getNextShortestTask("MATH_1225"));
+        assertEquals("error", controller.getNextLongestTask("MATH_1225"));
+    }
+
+    @Test
+    public void testGetNextShortestAndLongestEmptyCourse() {
+        controller.addTask("CS_2114", "Homework", "60");
+        controller.removeTask("CS_2114", 1);
+
+        assertEquals("error", controller.getNextShortestTask("CS_2114"));
+        assertEquals("error", controller.getNextLongestTask("CS_2114"));
     }
 
     // -------------------------
@@ -99,23 +134,58 @@ public class TasklyControllerTest {
     public void testRemoveTask() {
         controller.addTask("CS_2114", "Homework", "60");
 
-        Task removed = controller.removeTask("CS_2114");
+        Task removed = controller.removeTask("CS_2114", 1);
 
         assertNotNull(removed);
         assertEquals("error", controller.getNextTask("CS_2114"));
     }
 
     @Test
+    public void testRemoveTaskOldestFirst() {
+        controller.addTask("CS_2114", "Homework", "60");
+        controller.addTask("CS_2114", "Quiz", "30");
+
+        assertEquals("Homework", controller.removeTask("CS_2114", 1).getName());
+        assertTrue(controller.getNextTask("CS_2114").contains("Quiz"));
+    }
+
+    @Test
+    public void testRemoveTaskShortestFirst() {
+        controller.addTask("CS_2114", "Homework", "60");
+        controller.addTask("CS_2114", "Quiz", "30");
+
+        assertEquals("Quiz", controller.removeTask("CS_2114", 2).getName());
+        assertTrue(controller.getNextTask("CS_2114").contains("Homework"));
+    }
+
+    @Test
+    public void testRemoveTaskLongestFirst() {
+        controller.addTask("CS_2114", "Quiz", "30");
+        controller.addTask("CS_2114", "Homework", "60");
+
+        assertEquals("Homework", controller.removeTask("CS_2114", 3).getName());
+        assertTrue(controller.getNextTask("CS_2114").contains("Quiz"));
+    }
+
+    @Test
     public void testRemoveTaskNonexistentCourse() {
-        assertNull(controller.removeTask("MATH_1225"));
+        assertNull(controller.removeTask("MATH_1225", 1));
     }
 
     @Test
     public void testRemoveTaskEmptyCourse() {
         controller.addTask("CS_2114", "Homework", "60");
-        controller.removeTask("CS_2114");
+        controller.removeTask("CS_2114", 1);
 
-        assertNull(controller.removeTask("CS_2114"));
+        assertNull(controller.removeTask("CS_2114", 1));
+    }
+
+    @Test
+    public void testRemoveTaskInvalidStyle() {
+        controller.addTask("CS_2114", "Homework", "60");
+
+        assertNull(controller.removeTask("CS_2114", 7));
+        assertNotEquals("error", controller.getNextTask("CS_2114"));
     }
 
     // -------------------------
@@ -178,32 +248,99 @@ public class TasklyControllerTest {
     }
 
     // -------------------------
-    // getSortedTasks() tests
+    // getStringFormat() tests
     // -------------------------
 
-    @Test
-    public void testGetSortedTasksEmpty() {
-        assertEquals("No tasks available.", controller.getSortedTasks());
+    /** Adds tasks out of order: Medium (30), Short (10), Long (50). */
+    private void addThreeUnsortedTasks() {
+        controller.addTask("CS_2114", "Medium", "30");
+        controller.addTask("CS_2114", "Short", "10");
+        controller.addTask("CS_2114", "Long", "50");
+    }
+
+    /** True if a appears before b, and b before c, in text. */
+    private boolean inOrder(String text, String a, String b, String c) {
+        int ia = text.indexOf(a);
+        int ib = text.indexOf(b);
+        int ic = text.indexOf(c);
+        return ia >= 0 && ia < ib && ib < ic;
     }
 
     @Test
-    public void testGetSortedTasks() {
-        // This test assumes Task has a due-date setter.
-        // Replace setDueDate with the actual method in your Task class.
+    public void testGetStringFormatOrderAdded() {
+        addThreeUnsortedTasks();
 
-        Task first = new Task("First", 30);
-        Task second = new Task("Second", 45);
+        String result = controller.getStringFormat("CS_2114", 0);
 
-        first.setDueDate("11/20/2026");
-        second.setDueDate("11/18/2026");
+        assertTrue(inOrder(result, "Medium", "Short", "Long"));
+    }
 
-        // Add tasks through the controller
-        controller.addTask("CS_2114", "First", "30");
-        controller.addTask("MATH_1225", "Second", "45");
+    @Test
+    public void testGetStringFormatShortestFirst() {
+        addThreeUnsortedTasks();
 
-        // The controller creates its own Task objects, so
-        // the dates above do not affect the controller's tasks.
-        // See note below about testing sorted order.
-        assertNotNull(controller.getSortedTasks());
+        String result = controller.getStringFormat("CS_2114", 1);
+
+        assertTrue(inOrder(result, "Short", "Medium", "Long"));
+    }
+
+    @Test
+    public void testGetStringFormatLongestFirst() {
+        addThreeUnsortedTasks();
+
+        String result = controller.getStringFormat("CS_2114", 2);
+
+        assertTrue(inOrder(result, "Long", "Medium", "Short"));
+    }
+
+    @Test
+    public void testGetStringFormatOneTaskPerLine() {
+        addThreeUnsortedTasks();
+
+        String result = controller.getStringFormat("CS_2114", 0);
+
+        assertEquals(3, result.split("\n").length);
+    }
+
+    @Test
+    public void testGetStringFormatDoesNotChangeQueue() {
+        addThreeUnsortedTasks();
+        controller.getStringFormat("CS_2114", 1);
+        controller.getStringFormat("CS_2114", 2);
+
+        assertTrue(controller.getNextTask("CS_2114").contains("Medium"));
+    }
+
+    @Test
+    public void testGetStringFormatInvalidStyle() {
+        addThreeUnsortedTasks();
+
+        try {
+            controller.getStringFormat("CS_2114", 5);
+            fail("Expected IllegalArgumentException");
+        }
+        catch (IllegalArgumentException e) {
+            // Expected
+        }
+        try {
+            controller.getStringFormat("CS_2114", -1);
+            fail("Expected IllegalArgumentException");
+        }
+        catch (IllegalArgumentException e) {
+            // Expected
+        }
+    }
+
+    @Test
+    public void testGetStringFormatNonexistentCourse() {
+        assertEquals("No tasks available.", controller.getStringFormat("MATH_1225", 0));
+    }
+
+    @Test
+    public void testGetStringFormatEmptyCourse() {
+        controller.addTask("CS_2114", "Homework", "60");
+        controller.removeTask("CS_2114", 1);
+
+        assertEquals("No tasks available.", controller.getStringFormat("CS_2114", 0));
     }
 }
